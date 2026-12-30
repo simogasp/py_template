@@ -1,6 +1,8 @@
 # py-template
 
 [![CI](https://github.com/simogasp/py_template/actions/workflows/ci.yml/badge.svg)](https://github.com/simogasp/py_template/actions/workflows/ci.yml)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/c2bceea17b14459f865c52c34a50af94)](https://app.codacy.com/gh/simogasp/py_template/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![codecov](https://codecov.io/gh/simogasp/py_template/graph/badge.svg?token=rjPCAMw2ub)](https://codecov.io/gh/simogasp/py_template)
 
 A template for Python projects, using:
 
