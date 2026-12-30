@@ -71,7 +71,7 @@ git grep -nE "py[-_]template"
 
 In `pyproject.toml`, set `description`, `authors` and `version`.
 
-The template is under the MIT license. In [LICENSE](LICENSE), update the year and
+The template is under the MIT license. In [LICENSE.md](LICENSE.md), update the year and
 the copyright holder. To use another license, replace that file and change
 `license` in `pyproject.toml`; for a private project, you can delete the file
 along with `license` and `license-files`.
@@ -128,5 +128,5 @@ Once done, delete this **Using this template** section.
 ### 7. Update the license
 
 If you are using the MIT license, update the year and the copyright holder in
-[LICENSE](LICENSE). If you choose another license, replace the file accordingly
+[LICENSE.md](LICENSE.md). If you choose another license, replace the file accordingly
 and update `license` and `license-files` in `pyproject.toml`.
