@@ -1,0 +1,78 @@
+[project]
+name = "py-template"
+version = "0.1.0"
+description = "Template for Python projects using uv, ruff, ty and pytest"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Simone Gasparini", email = "simone.gasparini@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+py-template = "py_template.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+# Only the preview rules listed by their full code below are enabled.
+preview = true
+explicit-preview-rules = true
+select = [
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "D",   # pydocstyle
+    "DOC102", # undocumented or extraneous docstring sections (pydoclint)
+    "DOC201",
+    "DOC202",
+    "DOC402",
+    "DOC403",
+    "DOC501",
+    "DOC502",
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "PTH", # flake8-use-pathlib
+    "RUF", # ruff-specific rules
+    "SIM", # flake8-simplify
+    "UP",  # pyupgrade
+    "W",   # pycodestyle warnings
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = ["-ra"]
+strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["py_template"]
+# Codecov and Codacy need paths relative to the repository root.
+relative_files = true
+omit = ["*/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
