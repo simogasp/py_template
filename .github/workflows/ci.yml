@@ -40,8 +40,14 @@ jobs:
       - run: uv sync --locked
       - run: uv run pytest --cov --cov-report=term --cov-report=xml
 
-      # Coverage is uploaded by the first matrix job only. Each upload is skipped
-      # until its token is added to the repository secrets.
+      - name: Detect Git object format
+        if: strategy.job-index == 0
+        id: git_format
+        run: |
+          format=$(git rev-parse --show-object-format)
+          echo "format=$format" >> "$GITHUB_OUTPUT"
+
+      # Coverage is uploaded by the first matrix job only.
       - name: Upload coverage to Codecov
         # Pull requests from forks have no secrets and upload without a token.
         if: >-
@@ -57,7 +63,10 @@ jobs:
           fail_ci_if_error: ${{ env.CODECOV_TOKEN != '' }}
 
       - name: Upload coverage to Codacy
-        if: strategy.job-index == 0 && env.CODACY_PROJECT_TOKEN != ''
+        if: >-
+          strategy.job-index == 0 &&
+          steps.git_format.outputs.format == 'sha1' &&
+          env.CODACY_PROJECT_TOKEN != ''
         uses: codacy/codacy-coverage-reporter-action@89d6c85cfafaec52c72b6c5e8b2878d33104c699 # v1.3.0
         env:
           CODACY_PROJECT_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN }}

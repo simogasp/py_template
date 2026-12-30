@@ -50,8 +50,10 @@ upgrading Ruff. See [AGENTS.md](AGENTS.md) for development guidelines.
 
 ## Coverage reports
 
-CI uploads `coverage.xml` to Codecov and Codacy from the first test job. Each
-upload is skipped until its token exists, so CI passes before the setup:
+CI uploads `coverage.xml` to Codecov and Codacy from the first test job. Codacy
+is skipped for SHA-256 Git repositories; Codecov is unaffected. Uploads are
+skipped until their tokens exist, except that Codecov is tried without a token
+for pull requests from forks:
 
 1. Add the repository on [Codecov](https://app.codecov.io/) and copy its upload
    token.
