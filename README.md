@@ -1,5 +1,7 @@
 # py-template
 
+[![CI](https://github.com/simogasp/py_template/actions/workflows/ci.yml/badge.svg)](https://github.com/simogasp/py_template/actions/workflows/ci.yml)
+
 A template for Python projects, using:
 
 - [uv](https://docs.astral.sh/uv/) for environments, dependencies and packaging
