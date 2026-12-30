@@ -107,6 +107,14 @@ own. If you do not need a command line tool, delete `cli.py`, `__main__.py`,
 
 Adapt [AGENTS.md](AGENTS.md) to your project's development guidelines and tools.
 
+Replace this template project's changelog with a fresh copy of the
+[changelog template](changelog_template.md), then replace its placeholder
+entries with your project's changes:
+
+```bash
+cp changelog_template.md CHANGE.md
+```
+
 ### 6. Check the GitHub settings
 
 - CI runs on pull requests and on pushes to `main` or `master`.
